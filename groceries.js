@@ -59,7 +59,7 @@ window.addEventListener("DOMContentLoaded", () => {
     "packets", "cartons", "lbs", "oz", "doz", "cups",
     "tbsp", "tsp", "gallons", "liters",
     "bags", "bottles", "jars", "cans", "boxes", "Miscellaneous",
-    "Pieces", "Spoons", "Slices", "Cloves", "Heads", "Strips", "Sprigs", "Bulbs", "Bunches", "Feet", "Inches", "Yards", "Meters", "Centimeters", ""
+    "Pieces", "Spoons", "Slices", "Cloves", "Heads", "Strips", "Sprigs", "Bulbs", "Bunches", "Feet", "Inches", "Yards", "Meters", "Centimeters", "Other", ""
   ];
 
   // *load saved lists*
@@ -69,7 +69,7 @@ window.addEventListener("DOMContentLoaded", () => {
         return { text: item, qtyNumber: 1, qtyUnit: "packets" };
       }
       if (item.qtyNumber === undefined) item.qtyNumber = 1;
-      if (item.qtyUnit === undefined) item.qtyUnit = "packets";
+      if (item.qtyUnit === undefined) item.qtyUnit = "";
       return item;
     });
 
@@ -170,7 +170,7 @@ window.addEventListener("DOMContentLoaded", () => {
       const qtyNumber = document.createElement("select");
       qtyNumber.className = "qty-select";
 
-      for (let i = 1; i <= 10; i++) {
+      for (let i = 1; i <= 20; i++) {
         const opt = document.createElement("option");
         opt.value = i;
         opt.textContent = i;
