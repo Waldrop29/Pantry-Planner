@@ -1,14 +1,13 @@
-<<<<<<< HEAD
-const CACHE_NAME = "pantry-cache-v8";
-=======
-const CACHE_NAME = "pantry-cache-v7";
->>>>>>> recover/stash-0
+const CACHE_NAME = "pantry-cache-v11";
 
 const ASSETS = [
   "./",
   "./index.html",
+  "./settings.html",
+  "./feedback.html",
   "./manifest.json",
   "./groceries.js",
+  "./site.js",
   "./groceries.css",
   "./icon-192.png",
   "./icon-512.png"

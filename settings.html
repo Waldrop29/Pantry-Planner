@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings - Pantry Planner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="groceries.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <div id="help">
+    <label class="visually-hidden" for="helpmenu">Help and navigation</label>
+    <select id="helpmenu">
+      <option value="" selected disabled></option>
+      <option value="help">Show welcome message</option>
+      <option value="settings">Settings</option>
+      <option value="feedback">Submit feedback</option>
+    </select>
+  </div>
+
+  <main class="page-container">
+    <a class="back-link" href="index.html">&larr; Back to Pantry Planner</a>
+    <h1 id="pantryPlanner">Settings</h1>
+    <section class="page-card" aria-labelledby="preferences-heading">
+      <h2 id="preferences-heading" class="section-title">Preferences</h2>
+      <label class="setting-row" for="dark-mode-setting">
+        <span>
+          <strong>Dark mode</strong>
+          <small>Use the dark color theme throughout the app.</small>
+        </span>
+        <input id="dark-mode-setting" type="checkbox">
+      </label>
+      <label class="setting-row" for="welcome-setting">
+        <span>
+          <strong>Show the welcome tips on startup</strong>
+          <small>You can always open help from the menu.</small>
+        </span>
+        <input id="welcome-setting" type="checkbox">
+      </label>
+      <p id="settings-status" class="form-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script>
+    const darkModeSetting = document.getElementById("dark-mode-setting");
+    const welcomeSetting = document.getElementById("welcome-setting");
+    const settingsStatus = document.getElementById("settings-status");
+
+    darkModeSetting.checked = localStorage.getItem("darkMode") === "1";
+    welcomeSetting.checked = !JSON.parse(localStorage.getItem("popupSettings") || "{}").hide;
+    document.documentElement.classList.toggle("dark-mode", darkModeSetting.checked);
+    document.body.classList.toggle("dark-mode", darkModeSetting.checked);
+
+    darkModeSetting.addEventListener("change", () => {
+      localStorage.setItem("darkMode", darkModeSetting.checked ? "1" : "0");
+      document.documentElement.classList.toggle("dark-mode", darkModeSetting.checked);
+      document.body.classList.toggle("dark-mode", darkModeSetting.checked);
+      settingsStatus.textContent = "Dark mode preference saved.";
+    });
+
+    welcomeSetting.addEventListener("change", () => {
+      const popupSettings = JSON.parse(localStorage.getItem("popupSettings") || "{}");
+      popupSettings.hide = !welcomeSetting.checked;
+      localStorage.setItem("popupSettings", JSON.stringify(popupSettings));
+      settingsStatus.textContent = "Welcome tips preference saved.";
+    });
+  </script>
+</body>
+</html>

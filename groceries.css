@@ -317,6 +317,10 @@ body.dark-mode {
   color: #f1f3f4;
 }
 
+html.dark-mode {
+  background: #181a1b;
+}
+
 body.dark-mode .container,
 body.dark-mode #struckListContainer {
   background: #23272a;
@@ -552,4 +556,195 @@ body.dark-mode kbd {
   background: #2b2f31;
   border-color: #555;
   color: #f1f3f4;
+}
+
+/* --- Help menu and secondary pages --- */
+#help {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 900px;
+  margin: 16px auto 0;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+#helpmenu {
+  padding: 10px 36px 10px 12px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  background: #fff;
+  color: #343a40;
+  font: inherit;
+  cursor: pointer;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page-container {
+  max-width: 560px;
+  margin: 24px auto 80px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.page-container #pantryPlanner {
+  text-align: center;
+}
+
+.page-card {
+  padding: 28px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.page-card .section-title {
+  font-size: 1.4em;
+}
+
+.back-link {
+  display: inline-block;
+  color: #0056b3;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid #eee;
+  cursor: pointer;
+}
+
+.setting-row span {
+  display: grid;
+  gap: 6px;
+}
+
+.setting-row small,
+.page-description,
+.form-hint {
+  color: #626970;
+  line-height: 1.5;
+}
+
+.setting-row input {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  accent-color: #007bff;
+}
+
+.form-field {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0;
+  font-weight: bold;
+}
+
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+}
+
+.form-field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #007bff;
+  outline: 2px solid rgba(0, 123, 255, 0.2);
+}
+
+.form-hint {
+  font-size: 0.9em;
+}
+
+.form-submit {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #007bff;
+  color: #fff;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.form-submit:hover {
+  background: #0056b3;
+}
+
+.form-status {
+  min-height: 1.4em;
+  color: #276738;
+}
+
+body.dark-mode #helpmenu,
+body.dark-mode .page-card {
+  background: #23272a;
+  color: #f1f3f4;
+  border-color: #555;
+}
+
+body.dark-mode .setting-row {
+  border-color: #444;
+}
+
+body.dark-mode .setting-row small,
+body.dark-mode .page-description,
+body.dark-mode .form-hint {
+  color: #b0b4b8;
+}
+
+body.dark-mode .form-field select,
+body.dark-mode .form-field textarea {
+  background: #2b2f31;
+  color: #f1f3f4;
+  border-color: #555;
+}
+
+body.dark-mode .back-link {
+  color: #8bbcff;
+}
+
+@media (max-width: 500px) {
+  #help {
+    padding: 0 12px;
+  }
+
+  .page-container {
+    margin-top: 16px;
+    padding: 0 12px;
+  }
+
+  .page-card {
+    padding: 22px 18px;
+  }
 }
