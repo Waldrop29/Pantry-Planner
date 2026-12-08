@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Submit Feedback - Pantry Planner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="groceries.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <div id="help">
+    <label class="visually-hidden" for="helpmenu">Help and navigation</label>
+    <select id="helpmenu">
+      <option value="" selected disabled></option>
+      <option value="help">Show welcome message</option>
+      <option value="settings">Settings</option>
+      <option value="feedback">Submit feedback</option>
+    </select>
+  </div>
+
+  <main class="page-container">
+    <a class="back-link" href="index.html">&larr; Back to Pantry Planner</a>
+    <h1 id="pantryPlanner">Submit Feedback</h1>
+    <section class="page-card" aria-labelledby="feedback-heading">
+      <h2 id="feedback-heading" class="section-title">Tell us what you think</h2>
+      <p class="page-description">Share an idea, report a problem, or let us know how Pantry Planner is working for you.</p>
+      <form id="feedback-form">
+        <label class="form-field" for="feedback-type">
+          Feedback type
+          <select id="feedback-type" name="type">
+            <option>Suggestion</option>
+            <option>Problem report</option>
+            <option>General feedback</option>
+          </select>
+        </label>
+        <label class="form-field" for="feedback-message">
+          Your message
+          <textarea id="feedback-message" name="message" rows="6" required maxlength="5000" placeholder="Write your feedback here..."></textarea>
+        </label>
+        <p class="form-hint">Submitting opens a new GitHub issue draft. Review and submit it on GitHub.</p>
+        <button class="form-submit" type="submit">Continue to GitHub</button>
+        <p id="feedback-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const darkMode = localStorage.getItem("darkMode") === "1";
+    document.documentElement.classList.toggle("dark-mode", darkMode);
+    document.body.classList.toggle("dark-mode", darkMode);
+
+    document.getElementById("feedback-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const type = document.getElementById("feedback-type").value;
+      const message = document.getElementById("feedback-message").value.trim();
+      if (!message) return;
+
+      const subject = `Pantry Planner feedback: ${type}`;
+      const body = `Feedback type: ${type}\n\n${message}`;
+      document.getElementById("feedback-status").textContent =
+        "GitHub will open with your feedback draft. Review and submit it there.";
+      window.location.href =
+        `https://github.com/waldrop29/Pantry-planner/issues/new?title=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</body>
+</html>

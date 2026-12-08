@@ -18,6 +18,8 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  window.addEventListener("pantry:show-help", () => showWelcomeMessage(true));
+
   // *popup function*
   function showWelcomeMessage(force = false) {
     const settings = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -38,6 +40,7 @@ window.addEventListener("DOMContentLoaded", () => {
       settings.hide = false;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
       modal.classList.add("hidden");
+      window.location.hash = "";
     };
 
     // Click 'Don't Show Again' (Hidden permanently until Ctrl+M forced)
@@ -45,8 +48,11 @@ window.addEventListener("DOMContentLoaded", () => {
       settings.hide = true;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
       modal.classList.add("hidden");
+      window.location.hash = "";
     };
   }
+
+  if (window.location.hash === "#help") showWelcomeMessage(true);
 
   // *unit list*
   const UNIT_LIST = [
@@ -322,6 +328,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   // *dark mode*
   function setDarkMode(on) {
+    document.documentElement.classList.toggle("dark-mode", on);
     document.body.classList.toggle("dark-mode", on);
     localStorage.setItem("darkMode", on ? "1" : "0");
     darkModeBtn.textContent = on ? "Light Mode" : "Dark Mode";
